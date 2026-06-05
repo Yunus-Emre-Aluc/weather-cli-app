@@ -1,16 +1,16 @@
 [
     {
-        "city": "istanbul",
-        "sicaklik": 24.17,
-        "hissedilen": 24.34,
-        "nem": 65,
-        "durum": "Az bulutlu"
+        "city": "ankara",
+        "temperature": 20.67,
+        "feels_like": 20.23,
+        "humidity": 55,
+        "condition": "overcast clouds"
     },
     {
-        "city": "ankara",
-        "sicaklik": 20.67,
-        "hissedilen": 20.23,
-        "nem": 55,
-        "durum": "overcast clouds"
+        "city": "istanbul",
+        "temperature": 22.25,
+        "feels_like": 22.28,
+        "humidity": 67,
+        "condition": "few clouds"
     }
 ]

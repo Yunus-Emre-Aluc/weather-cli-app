@@ -6,60 +6,46 @@ from dotenv import load_dotenv
 load_dotenv()
 FILE_NAME="weather_data.json"
 
-weather_translate={
-    "clear sky":"Açik hava",
-    "few clouds":"Az bulutlu",
-    "scattered clouds":"Parçali bulutlu",
-    "broken clouds":"Çok bulutlu",
-    "shower rain":"Sağanak yağiş",
-    "rain":"Yağmurlu",
-    "thunderstorm":"Gök gürültülü firtina",
-    "snow":"Karli",
-    "mist":"Sisli"
-}
-
 while True:
-    print("1-Devam\n2-Cikis")
-    secim=int(input("Secimini yap:"))
+    print("1-Continue\n2-Exit")
+    choice=int(input("Enter your choice:"))
 
-    if secim==1:
+    if choice==1:
         with open(FILE_NAME,"r",encoding="utf-8") as file:
             new_data=json.load(file)
         
         api_key=os.getenv("API_KEY")
 
-        ogrenmek_istedigin_sehir=input("Hava durumunu ogrenmek istedigin sehir:")
+        city=input("Enter the city you want to get weather for:")
 
-        api_url=f'http://api.openweathermap.org/data/2.5/weather?q={ogrenmek_istedigin_sehir}&appid={api_key}&units=metric'
+        api_url=f'http://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric'
 
         result=requests.get(api_url)
         result=result.json()
 
         if result.get("cod") != 200:
-            print("Sehir bulunamadi...Tekrar dene...")
+            print("City not found... Try again...")
             continue
 
-        sicaklik=result["main"]["temp"]
-        hissedilen=result["main"]["feels_like"]
-        nem=result["main"]["humidity"]
-
-        raw_durum=result["weather"][0]["description"]
-        durum=weather_translate.get(raw_durum,raw_durum)
+        temperature=result["main"]["temp"]
+        feels_like=result["main"]["feels_like"]
+        humidity=result["main"]["humidity"]
+        condition=result["weather"][0]["description"]
 
         print(f"""
-Sehir:{ogrenmek_istedigin_sehir}
-Sicaklik:{sicaklik:.2f}
-Hissedilen:{hissedilen:.2f}
-Nem:{nem:.2f}
-Durum:{durum} 
+City:{city}
+Temperature:{temperature:.2f}
+Feels Like:{feels_like:.2f}
+Humidity:{humidity:.2f}
+Condition:{condition} 
         """)
 
         data={
-            "city":ogrenmek_istedigin_sehir,
-            "sicaklik":sicaklik,
-            "hissedilen":hissedilen,
-            "nem":nem,
-            "durum":durum
+            "city":city,
+            "temperature":temperature,
+            "feels_like":feels_like,
+            "humidity":humidity,
+            "condition":condition
         }
 
         new_data.append(data)
@@ -67,9 +53,9 @@ Durum:{durum}
         with open(FILE_NAME,"w",encoding="utf-8") as file:
             json.dump(new_data,file,ensure_ascii=False,indent=4)
 
-    elif secim==2:
-        print("Cikis yapiliyor...")
+    elif choice==2:
+        print("Exiting...")
         break
     else:
-        print("Yanlis tercih yaptiniz...Tekrar dene...")
+        print("Invalid choice... Try again...")
         continue
