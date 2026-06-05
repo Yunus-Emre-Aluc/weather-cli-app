@@ -1,0 +1,16 @@
+[
+    {
+        "city": "istanbul",
+        "sicaklik": 24.17,
+        "hissedilen": 24.34,
+        "nem": 65,
+        "durum": "Az bulutlu"
+    },
+    {
+        "city": "ankara",
+        "sicaklik": 20.67,
+        "hissedilen": 20.23,
+        "nem": 55,
+        "durum": "overcast clouds"
+    }
+]
